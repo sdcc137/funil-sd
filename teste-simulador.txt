@@ -1,0 +1,68 @@
+=== Simulador Funil SD Leggions ===
+SD: Olá! Você está falando com o atendimento da SD Leggions. Posso te ajudar com site para empresa, bot de WhatsApp/Telegram, camisa personalizada ou divulgação/parceria. Vou fazer algumas perguntas rápidas para entender o que você precisa e passar um resumo organizado para atendimento humano. Sem compromisso.
+SD: O que você procura hoje?
+  1. Site para minha empresa
+  2. Bot de WhatsApp ou Telegram
+  3. Camisa personalizada
+  4. Divulgação ou parceria
+  5. Só quero tirar uma dúvida
+Voce: 1
+SD: Perfeito. Para site, o caminho é entender seu negócio, pesquisar informações públicas dele e preparar uma prévia/orçamento sob consulta, sem preço fechado por aqui e sem compromisso.
+SD: Você quer que a gente prepare uma prévia do site para você ver antes de decidir?
+  1. Sim, quero ver a prévia
+  2. Não, só quero informações
+Voce: 1
+SD: Como você se chama?
+Voce: Ana Paula
+SD: Prazer, Ana Paula! Qual é o nome do seu negócio ou projeto? Se for para você mesmo, pode escrever 'pessoal'.
+Voce: Padaria Pão Dourado
+SD: De qual cidade você é?
+Voce: Caucaia/CE
+SD: Hoje seu negócio já tem site ou Instagram?
+  1. Tenho site
+  2. Só Instagram
+  3. Não tenho nenhum
+  4. Prefiro não passar agora
+Voce: 2
+SD: Pode colar o link ou @ aqui? Isso ajuda a entender seu negócio. Se não quiser, escreva 'depois'.
+Voce: @padariapaodourado.exemplo
+SD: Em uma frase, o que você mais quer resolver com Site para empresa? Exemplo: 'quero receber pedido pelo WhatsApp', 'quero um site com cardápio e mapa', 'camisa para interclasse'.
+Voce: Quero um site com cardápio, mapa e botão de WhatsApp
+SD: Qual a urgência disso para você?
+  1. Urgente, essa semana
+  2. Nas próximas semanas
+  3. Só pesquisando por enquanto
+Voce: 2
+SD: Por onde você prefere receber o retorno do atendimento humano?
+  1. WhatsApp
+  2. Instagram
+  3. Telegram
+Voce: 1
+SD: Posso passar esse resumo para o atendimento humano da SD Leggions te chamar pelo canal escolhido? Seus dados sao só para esse retorno, sem spam. Você pode pedir para parar a qualquer momento.
+  1. Sim, pode me chamar
+  2. Não, prefiro não
+Voce: 1
+SD: Pronto, Ana Paula! Resumo que vou passar para atendimento humano:
+- Serviço: Site para empresa
+- Quer prévia de site: Sim
+- Negócio/projeto: Padaria Pão Dourado
+- Cidade: Caucaia/CE
+- Presença online: Só Instagram (@padariapaodourado.exemplo)
+- Objetivo: Quero um site com cardápio, mapa e botão de WhatsApp
+- Urgência: Próximas semanas
+- Canal preferido: WhatsApp
+- Consentimento de contato: Sim
+SD: Recebido! A partir daqui e atendimento humano da SD Leggions, sem robô te empurrando nada. Se precisar adiantar algo, responda nesta mesma conversa. Obrigado pela confiança.
+
+=== Variáveis coletadas ===
+servico: Site para empresa
+quer_previa: Sim
+nome: Ana Paula
+negocio: Padaria Pão Dourado
+cidade: Caucaia/CE
+presenca_online: Só Instagram
+link_presenca: @padariapaodourado.exemplo
+detalhe: Quero um site com cardápio, mapa e botão de WhatsApp
+urgencia: Próximas semanas
+canal_preferido: WhatsApp
+consentimento_contato: Sim

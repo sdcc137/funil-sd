@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "aviso_compatibilidade": "A documentação oficial do Typebot confirma exportar um fluxo para JSON e importar um arquivo ao criar um novo typebot, mas não publica um schema estavel para gerar esse arquivo fora do builder. Use este JSON como blueprint executavel no simulador e como fonte para conversao assistida a partir de um JSON exportado da propria conta Typebot. Não afirme importacao direta sem testar em rascunho.",
+    "data": "2026-12-26",
+    "fontes_verificadas": [
+      "https://docs.typebot.com/editor/export-import"
+    ],
+    "formato": "fluxo genérico em grafo (nodes/edges lógicas), NAO comprovado como importavel direto no Typebot",
+    "nome": "Funil SD Leggions — atendimento e qualificação",
+    "regras": [
+      "Somente para quem chamou primeiro ou deu opt-in explicito",
+      "Nada de spam, disparo em massa ou comentar palavra-chave em post alheio",
+      "Sem preço fechado no fluxo: prévia/orçamento sob consulta",
+      "Sem promessa de resultado, prazo garantido ou renda",
+      "Handoff humano sempre disponivel",
+      "Sem pagamento dentro do fluxo nesta versão"
+    ],
+    "versao": "1.0.0"
+  },
+  "nodes": {
+    "boas_vindas": {
+      "next": "menu_servicos",
+      "text": "Olá! Você está falando com o atendimento da SD Leggions. Posso te ajudar com site para empresa, bot de WhatsApp/Telegram, camisa personalizada ou divulgação/parceria. Vou fazer algumas perguntas rápidas para entender o que você precisa e passar um resumo organizado para atendimento humano. Sem compromisso.",
+      "type": "message"
+    },
+    "coleta_canal": {
+      "options": [
+        {
+          "label": "WhatsApp",
+          "next": "consentimento",
+          "value": "WhatsApp"
+        },
+        {
+          "label": "Instagram",
+          "next": "consentimento",
+          "value": "Instagram"
+        },
+        {
+          "label": "Telegram",
+          "next": "consentimento",
+          "value": "Telegram"
+        }
+      ],
+      "text": "Por onde você prefere receber o retorno do atendimento humano?",
+      "type": "choice",
+      "variable": "canal_preferido"
+    },
+    "coleta_cidade": {
+      "next": "coleta_presenca",
+      "placeholder": "Cidade/UF",
+      "text": "De qual cidade você é?",
+      "type": "input",
+      "variable": "cidade"
+    },
+    "coleta_detalhe": {
+      "next": "coleta_urgencia",
+      "placeholder": "Seu objetivo principal",
+      "text": "Em uma frase, o que você mais quer resolver com {{servico}}? Exemplo: 'quero receber pedido pelo WhatsApp', 'quero um site com cardápio e mapa', 'camisa para interclasse'.",
+      "type": "input",
+      "variable": "detalhe"
+    },
+    "coleta_link": {
+      "next": "coleta_detalhe",
+      "placeholder": "Link ou @",
+      "text": "Pode colar o link ou @ aqui? Isso ajuda a entender seu negócio. Se não quiser, escreva 'depois'.",
+      "type": "input",
+      "variable": "link_presenca"
+    },
+    "coleta_negocio": {
+      "next": "coleta_cidade",
+      "placeholder": "Nome do negócio/projeto",
+      "text": "Prazer, {{nome}}! Qual é o nome do seu negócio ou projeto? Se for para você mesmo, pode escrever 'pessoal'.",
+      "type": "input",
+      "variable": "negocio"
+    },
+    "coleta_nome": {
+      "next": "coleta_negocio",
+      "placeholder": "Seu nome",
+      "text": "Como você se chama?",
+      "type": "input",
+      "variable": "nome"
+    },
+    "coleta_presenca": {
+      "options": [
+        {
+          "label": "Tenho site",
+          "next": "coleta_link",
+          "value": "Tem site"
+        },
+        {
+          "label": "Só Instagram",
+          "next": "coleta_link",
+          "value": "Só Instagram"
+        },
+        {
+          "label": "Não tenho nenhum",
+          "next": "coleta_detalhe",
+          "value": "Não tem site nem Instagram"
+        },
+        {
+          "label": "Prefiro não passar agora",
+          "next": "coleta_detalhe",
+          "value": "Não informou"
+        }
+      ],
+      "text": "Hoje seu negócio já tem site ou Instagram?",
+      "type": "choice",
+      "variable": "presenca_online"
+    },
+    "coleta_urgencia": {
+      "options": [
+        {
+          "label": "Urgente, essa semana",
+          "next": "coleta_canal",
+          "value": "Urgente (essa semana)"
+        },
+        {
+          "label": "Nas próximas semanas",
+          "next": "coleta_canal",
+          "value": "Próximas semanas"
+        },
+        {
+          "label": "Só pesquisando por enquanto",
+          "next": "coleta_canal",
+          "value": "Só pesquisando"
+        }
+      ],
+      "text": "Qual a urgência disso para você?",
+      "type": "choice",
+      "variable": "urgencia"
+    },
+    "consentimento": {
+      "options": [
+        {
+          "label": "Sim, pode me chamar",
+          "next": "resumo_lead",
+          "value": "Sim"
+        },
+        {
+          "label": "Não, prefiro não",
+          "next": "encerramento_sem_contato",
+          "value": "Não"
+        }
+      ],
+      "text": "Posso passar esse resumo para o atendimento humano da SD Leggions te chamar pelo canal escolhido? Seus dados sao só para esse retorno, sem spam. Você pode pedir para parar a qualquer momento.",
+      "type": "choice",
+      "variable": "consentimento_contato"
+    },
+    "depois_duvida": {
+      "options": [
+        {
+          "label": "Sim, continuar",
+          "next": "coleta_nome",
+          "value": "continuar"
+        },
+        {
+          "label": "Tenho outra dúvida",
+          "next": "menu_duvidas",
+          "value": "dúvida"
+        },
+        {
+          "label": "Agora não",
+          "next": "encerramento_sem_contato",
+          "value": "sair"
+        }
+      ],
+      "text": "Quer continuar para eu montar seu resumo e passar para atendimento humano?",
+      "type": "choice"
+    },
+    "encerramento_sem_contato": {
+      "text": "Sem problema, não vou te chamar nem passar seus dados adiante. Quando quiser retomar, é só chamar aqui de novo. Obrigado pelo tempo!",
+      "type": "end"
+    },
+    "handoff_humano": {
+      "text": "Recebido! A partir daqui e atendimento humano da SD Leggions, sem robô te empurrando nada. Se precisar adiantar algo, responda nesta mesma conversa. Obrigado pela confiança.",
+      "type": "end"
+    },
+    "intro_bot": {
+      "next": "coleta_nome",
+      "text": "Certo. Bot aqui e para atendimento de quem chamou você: menu, perguntas frequentes, coleta de pedido/lead e passagem para humano. Nada de disparo em massa ou spam, porque isso derruba número.",
+      "type": "message"
+    },
+    "intro_camisa": {
+      "next": "coleta_nome",
+      "text": "Boa. Para camisa personalizada/interclasse, a gente precisa entender tema, quantidade aproximada e prazo desejado para montar arte e orçamento sob consulta.",
+      "type": "message"
+    },
+    "intro_divulgacao": {
+      "next": "coleta_nome",
+      "text": "Entendido. Para divulgação/parceria, primeiro a gente entende seu negócio, público e objetivo. Sem promessa de resultado: o que da para prometer e capricho, entrega combinada e transparência.",
+      "type": "message"
+    },
+    "intro_site": {
+      "next": "pergunta_previa",
+      "text": "Perfeito. Para site, o caminho é entender seu negócio, pesquisar informações públicas dele e preparar uma prévia/orçamento sob consulta, sem preço fechado por aqui e sem compromisso.",
+      "type": "message"
+    },
+    "menu_duvidas": {
+      "options": [
+        {
+          "label": "Quanto custa?",
+          "next": "objecao_preco",
+          "value": "preço"
+        },
+        {
+          "label": "Qual o prazo?",
+          "next": "objecao_prazo",
+          "value": "prazo"
+        },
+        {
+          "label": "Já tenho site/Instagram, preciso disso?",
+          "next": "objecao_ja_tenho",
+          "value": "ja_tenho"
+        },
+        {
+          "label": "Isso funciona para o meu negócio?",
+          "next": "objecao_funciona",
+          "value": "funciona"
+        },
+        {
+          "label": "Quero falar com uma pessoa",
+          "next": "coleta_nome",
+          "value": "humano"
+        },
+        {
+          "label": "Voltar ao menu de serviços",
+          "next": "menu_servicos",
+          "value": "menu"
+        }
+      ],
+      "text": "Pode perguntar. Qual dúvida e a sua?",
+      "type": "choice"
+    },
+    "menu_servicos": {
+      "options": [
+        {
+          "label": "Site para minha empresa",
+          "next": "intro_site",
+          "value": "Site para empresa"
+        },
+        {
+          "label": "Bot de WhatsApp ou Telegram",
+          "next": "intro_bot",
+          "value": "Bot WhatsApp/Telegram"
+        },
+        {
+          "label": "Camisa personalizada",
+          "next": "intro_camisa",
+          "value": "Camisa personalizada"
+        },
+        {
+          "label": "Divulgação ou parceria",
+          "next": "intro_divulgacao",
+          "value": "Divulgação/parceria"
+        },
+        {
+          "label": "Só quero tirar uma dúvida",
+          "next": "menu_duvidas",
+          "value": "Dúvida geral"
+        }
+      ],
+      "text": "O que você procura hoje?",
+      "type": "choice",
+      "variable": "servico"
+    },
+    "objecao_funciona": {
+      "next": "depois_duvida",
+      "text": "Nenhuma ferramenta garante venda sozinha. O que ela faz e deixar seu negócio mais fácil de encontrar, entender e chamar. Resultado depende de oferta, atendimento e constância; nosso trabalho e construir a parte digital bem feita e medir junto.",
+      "type": "message"
+    },
+    "objecao_ja_tenho": {
+      "next": "depois_duvida",
+      "text": "Ter Instagram já ajuda muito. Site, bot ou arte nova entram para organizar atendimento, passar mais confiança e facilitar o cliente te achar e chamar. Se o que você tem já resolve, a gente fala isso com sinceridade.",
+      "type": "message"
+    },
+    "objecao_prazo": {
+      "next": "depois_duvida",
+      "text": "Prazo depende do serviço e do material que você já tem (logo, fotos, textos, ideia da arte). Depois de entender seu caso, o atendimento humano combina um prazo realista com você, sem promessa vazia.",
+      "type": "message"
+    },
+    "objecao_preco": {
+      "next": "depois_duvida",
+      "text": "Depende do tamanho do trabalho, por isso não fecho preço no automático. O caminho e: você conta o que precisa, a gente avalia e passa orçamento sob consulta, sem compromisso. Para site, da para ver uma prévia antes de decidir.",
+      "type": "message"
+    },
+    "pergunta_previa": {
+      "options": [
+        {
+          "label": "Sim, quero ver a prévia",
+          "next": "coleta_nome",
+          "value": "Sim"
+        },
+        {
+          "label": "Não, só quero informações",
+          "next": "coleta_nome",
+          "value": "Não"
+        }
+      ],
+      "text": "Você quer que a gente prepare uma prévia do site para você ver antes de decidir?",
+      "type": "choice",
+      "variable": "quer_previa"
+    },
+    "resumo_lead": {
+      "next": "handoff_humano",
+      "text": "Pronto, {{nome}}! Resumo que vou passar para atendimento humano:\n- Serviço: {{servico}}\n- Quer prévia de site: {{quer_previa}}\n- Negócio/projeto: {{negocio}}\n- Cidade: {{cidade}}\n- Presença online: {{presenca_online}} ({{link_presenca}})\n- Objetivo: {{detalhe}}\n- Urgência: {{urgencia}}\n- Canal preferido: {{canal_preferido}}\n- Consentimento de contato: {{consentimento_contato}}",
+      "type": "summary"
+    }
+  },
+  "start": "boas_vindas",
+  "variaveis": [
+    "servico",
+    "quer_previa",
+    "nome",
+    "negocio",
+    "cidade",
+    "presenca_online",
+    "link_presenca",
+    "detalhe",
+    "urgencia",
+    "canal_preferido",
+    "consentimento_contato"
+  ]
+}
